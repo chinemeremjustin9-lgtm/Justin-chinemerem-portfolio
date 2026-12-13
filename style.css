@@ -536,6 +536,11 @@ background: var(--white);
 box-shadow: var(--shadow);
 }
 
+/* Space between multiple project cards */
+.project-card + .project-card {
+margin-top: 35px;
+}
+
 .project-topline {
 display: flex;
 justify-content: space-between;
@@ -545,7 +550,7 @@ gap: 12px;
 margin-bottom: 20px;
 }
 
-.project-label {
+.project-category {
 display: inline-block;
 padding: 6px 12px;
 border-radius: 6px;
@@ -625,6 +630,18 @@ transform: scale(1.025);
 padding: 12px 5px 5px;
 color: var(--muted);
 font-size: 0.83rem;
+}
+
+/* Uniform screenshot frames: add class "uniform" to a .project-gallery.
+   Change --shot-ratio to 16 / 10 if you retake desktop screenshots. */
+.project-gallery.uniform {
+--shot-ratio: 6 / 5;
+}
+
+.project-gallery.uniform img {
+aspect-ratio: var(--shot-ratio);
+object-fit: cover;
+object-position: top center;
 }
 
 .project-actions .btn-secondary {
@@ -816,6 +833,11 @@ transform 0.65s ease;
 .js-enabled [data-reveal].revealed {
 opacity: 1;
 transform: translateY(0);
+}
+
+/* Hero: slight delay so the portrait follows the text */
+.js-enabled .hero-visual[data-reveal] {
+transition-delay: 0.2s;
 }
 
 /* ========================================
